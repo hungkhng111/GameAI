@@ -21,7 +21,14 @@ def get_random_move(grid):
     """Chọn bừa 1 nước đi (Dùng cho Random Bot)"""
     return random.choice(MOVES)
 
-def get_best_move(grid, depth=2):
+node_visited = 0
+
+
+def get_best_move(grid, depth=3):
+    global node_visited
+    node_visited = 0
+
+
     best_score = -math.inf
     best_move = None
     
@@ -47,10 +54,16 @@ def get_best_move(grid, depth=2):
         if score > best_score:
             best_score = score
             best_move = move_func
-    
+
+    # print(f"Depth {depth} visited {node_visited} nodes.")
+
+    # return best_move, node_visited
     return best_move
 
 def expectimax(grid, depth, is_maximizing):
+    global node_visited
+    node_visited += 1
+
     # 1. Kiểm tra Cache (Transposition Table)
     state_key = board_to_tuple(grid)
     if state_key in transposition_table:
@@ -87,8 +100,8 @@ def expectimax(grid, depth, is_maximizing):
 
         # Optimization: Nếu quá nhiều ô trống, chỉ xét tối đa 3 ô ngẫu nhiên
         # Để đảm bảo tốc độ khi depth cao
-        if len(empty_cells) > 3:
-            cells_to_check = random.sample(empty_cells, 3)
+        if len(empty_cells) > 6:
+            cells_to_check = random.sample(empty_cells, 6)
         else:
             cells_to_check = empty_cells
 

@@ -95,7 +95,7 @@ def main():
                 
             elif ai_mode == "AI":
                 # Gọi hàm Expectimax xịn xò
-                move_func = get_best_move(game_board.grid, depth=3)  #Đã thay đổi từ depth 2 lên 4 và hiểu quả rõ rệt, nhưng để 3 cho an toàn tránh treo máy
+                move_func = get_best_move(game_board.grid, depth=4)  #Đã thay đổi từ depth 2 lên 4 và hiểu quả rõ rệt, nhưng để 3 cho an toàn tránh treo máy
             
             if move_func:
                 new_grid, changed, points = move_func(game_board.grid)

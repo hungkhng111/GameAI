@@ -3,9 +3,9 @@ import math
 
 # --- TRỌNG SỐ (Cấu hình theo công thức trong Checklist) ---
 W_MONO = 1.0    # Trọng số tính đơn điệu
-W_SMOOTH = 0.1  # Trọng số độ mượt (chênh lệch ít)
-W_FREE = 2.7    # Trọng số ô trống (Rất quan trọng để không bị kẹt)
-W_MAX = 1.0     # Trọng số giá trị lớn nhất
+W_SMOOTH = 0.1 # Trọng số độ mượt (chênh lệch ít)
+W_FREE = 3.5  # Trọng số ô trống (Rất quan trọng để không bị kẹt)
+W_MAX = 1.5    # Trọng số giá trị lớn nhất
 
 def evaluate_board(grid):
     """
@@ -36,6 +36,8 @@ def calculate_max_tile(grid):
                 max_val = grid[r][c]
     return math.log(max_val, 2) if max_val > 0 else 0
 
+
+
 def calculate_smoothness(grid):
     """
     Độ mượt: Tổng sự chênh lệch giữa các ô kề nhau.
@@ -62,11 +64,21 @@ def calculate_monotonicity(grid):
     """
     totals = [0, 0, 0, 0] # Left/Right, Up/Down
 
+
+
+    def get_score(val):
+        if val == 0:
+            return 0
+        return math.log(val, 2)
+
+
     # Duyệt hàng ngang (Left/Right)
     for r in range(4):
         current = 0
         next_val = 0
         for c in range(3):
+            # current = get_score(grid[r][c])
+            # next_val = get_score(grid[r][c+1])
             current = grid[r][c]
             next_val = grid[r][c+1]
             if current > next_val:
@@ -79,6 +91,8 @@ def calculate_monotonicity(grid):
         current = 0
         next_val = 0
         for r in range(3):
+            # current = get_score(grid[r][c])
+            # next_val = get_score(grid[r+1][c])
             current = grid[r][c]
             next_val = grid[r+1][c]
             if current > next_val:
